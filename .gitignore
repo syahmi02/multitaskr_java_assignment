@@ -1,0 +1,9 @@
+# Compiled output - rebuild from src/ with javac, see WEB-INF/classes
+java_project/WEB-INF/classes/**/*.class
+
+# Local Claude Code session settings, not shared project config
+.claude/
+
+# OS/editor cruft
+Thumbs.db
+.DS_Store

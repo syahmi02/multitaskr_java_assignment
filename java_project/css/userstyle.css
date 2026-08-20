@@ -1,0 +1,80 @@
+@charset "UTF-8";
+@import url("loggedin.css");
+
+.profile {
+    width: 100%;
+    max-width: 540px;
+    background: white;
+    margin: 3rem auto 1rem;
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.profile h2 {
+    margin-bottom: 1rem;
+    color: darkslategray;
+}
+
+.profile p {
+    font-size: 15px;
+    color: #6b6b6b;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.profile-row .label {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #6b6b6b;
+}
+
+.profile-row .value {
+    font-size: 17px;
+    font-weight: 500;
+    color: darkslategray;
+}
+
+.profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.profile-links button {
+    width: 10rem;
+    padding: 15px 0;
+    text-align: center;
+    border-radius: 25px;
+    font-weight: bold;
+    border: 2px solid black;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-links span {
+    background: darkcyan;
+    height: 100%;
+    width: 0%;
+    border-radius: 25px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+.profile-links button:hover span {
+    width: 100%;
+}
+
+.profile-links button:hover {
+    border: none;
+}

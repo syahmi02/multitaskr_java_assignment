@@ -1,0 +1,13 @@
+@import url("mainstyle.css");
+
+.user{
+	display: flex;
+	font-size: 15px;
+	justify-content: space-between;
+	padding: 5px 15px;
+}
+
+.user button {
+	font-size: 15px;
+	padding: 5px 10px;
+}

@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+body{
+	margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    --gapsize: 1rem;
+	width: 100%;
+	height: 100dvh;
+    background-image: url("../images/cool.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+header {
+    display: flex;
+    gap: var(--gapsize);
+    align-items: center;
+    justify-content: space-between;
+}
+
+header img {
+    width: 200px;
+    height: auto;
+}
+
+nav ul {
+    display: flex;
+    gap: var(--gapsize, 1rem);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: hsl(0, 0%, 100%, 0.1);
+    backdrop-filter: blur(0.5rem);
+}
+
+.toggle {
+    display: none;
+}
+nav a {
+	color: white;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.logo {
+    margin: 2rem;
+}
+
+@media (max-width: 35em) {
+    nav ul {
+        --gapsize: 3em;
+        position: fixed;
+        z-index: 50;
+        inset: 0 0 0 30%;
+        flex-direction: column;
+        padding: min(30vh, 8rem) 2em;
+        transform: translateX(100%);
+        transition: transform 200ms ease-out;
+    }
+
+    nav ul[data-visible="true"] {
+        transform: translate(40%);
+    }
+
+    .toggle {
+        display: block;
+        position: absolute;
+        z-index: 100;
+        aspect-ratio: 1;
+        width: 2rem;
+        background: url(../images/icons8-menu.svg);
+        background-repeat: no-repeat;
+        border: 0;
+        top: 2rem;
+        right: 2rem;
+    }
+}
+
+@media (min-width: 35em)
+{
+    nav ul {
+        --gapsize: 3rem;
+        padding: 2rem 0;
+        padding-inline: clamp(3rem, 10vw, 5rem);
+    }
+}
+
+.text-color
+{
+    color: black;
+}
+
+.main
+{
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+}
+
+.main h1{
+    font-size: 3rem;
+    margin-top: 2rem;
+}
+
+.main p{
+    margin: 3rem auto;
+    font-weight: 100;
+    line-height: 3rem;
+}
+
+.main-buttons button
+{
+    width: 10rem;
+    padding: 20px 0;
+    text-align: center;
+    margin: 2rem 1rem;
+    border-radius: 25px;
+    font-weight: bold;
+    border: 2px solid black;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-buttons span{
+    background: darkcyan;
+    height: 100%;
+    width: 0%;
+    border-radius: 25px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+.main-buttons button:hover span{
+    width: 100%;
+}
+
+.main-buttons button:hover
+{
+    border: none;
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+body{
+  min-height: 100vh;
+  width: 100%;
+  background: #009579;
+}
+.container2{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  max-width: 430px;
+  width: 100%;
+  background: #fff;
+  border-radius: 7px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+  display: none;
+}
+.container2 .registration{
+  display: none;
+}
+#check:checked ~ .registration{
+  display: block;
+}
+#check:checked ~ .login{
+  display: none;
+}
+#check{
+  display: none;
+}
+.container2 .form{
+  padding: 2rem;
+}
+.form header{
+  font-size: 2rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+ .form input{
+   height: 60px;
+   width: 100%;
+   padding: 0 15px;
+   font-size: 17px;
+   margin-bottom: 1.3rem;
+   border: 1px solid #ddd;
+   border-radius: 6px;
+   outline: none;
+ }
+ .form input:focus{
+   box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+ }
+.form a{
+  font-size: 16px;
+  color: #6cadc7;
+  text-decoration: none;
+}
+.form a:hover{
+  text-decoration: underline;
+}
+.form input.button{
+  color: #fff;
+  background: #6cadc7;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-top: 1.7rem;
+  cursor: pointer;
+  transition: 0.4s;
+}
+.form input.button:hover{
+  background: #3b778f;
+}
+.signup{
+  font-size: 17px;
+  text-align: center;
+}
+.signup label{
+  color: #6cadc7;
+  cursor: pointer;
+}
+.signup label:hover{
+  text-decoration: underline;
+}
+
+.user{
+	display: flex;
+	font-size: 15px;
+	justify-content: space-between;
+	padding: 5px 15px;
+}
+
+.user button {
+	font-size: 15px;
+	padding: 5px 10px;
+}
+
+/* Feedback messages. Every servlet was setting errorMessage and no page was
+   showing it, so failures looked like a silent bounce to the home page. */
+.error {
+  background: #fdecea;
+  border-left: 4px solid #c0392b;
+  color: #7b241c;
+  font-size: 15px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+.sent {
+  background: #e8f6ef;
+  border-left: 4px solid #009579;
+  color: #0b5345;
+  font-size: 15px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+

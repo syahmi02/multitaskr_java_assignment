@@ -1,0 +1,7 @@
+# Copy this file to ~/.multitaskr/db.properties (or wherever
+# -Dmultitaskr.dbConfig points Database.java at) and fill in real values.
+# Never commit the copy that has real credentials in it.
+
+db.url=jdbc:mysql://localhost:3306/login_info?useUnicode=true&characterEncoding=UTF-8
+db.user=multitaskr
+db.password=changeme

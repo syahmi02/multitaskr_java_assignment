@@ -1,0 +1,91 @@
+@charset "UTF-8";
+
+/* Standalone rather than importing mainstyle.css, because an error page is
+   reached from any URL depth and must not depend on relative asset paths. */
+
+body {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: Arial, Helvetica, sans-serif;
+	overflow-x: hidden;
+}
+
+.container {
+	width: 100%;
+	min-height: 100dvh;
+}
+
+header img {
+	width: 200px;
+	height: auto;
+	margin: 2rem;
+}
+
+.error-box {
+	width: 100%;
+	max-width: 540px;
+	background: white;
+	margin: 2rem auto;
+	padding: 2rem;
+	border-radius: 10px;
+	text-align: center;
+}
+
+.error-box .status {
+	font-size: 4rem;
+	font-weight: bold;
+	color: #C5C6D0;
+	margin: 0;
+	line-height: 1;
+}
+
+.error-box h1 {
+	color: darkslategray;
+	margin: 0.5rem 0 1rem;
+}
+
+.error-box p {
+	color: #6b6b6b;
+	font-size: 15px;
+}
+
+.error-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	justify-content: center;
+	margin-top: 1.5rem;
+}
+
+.error-links button {
+	width: 10rem;
+	padding: 15px 0;
+	text-align: center;
+	border-radius: 25px;
+	font-weight: bold;
+	border: 2px solid black;
+	background: transparent;
+	cursor: pointer;
+	position: relative;
+	overflow: hidden;
+}
+
+.error-links span {
+	background: darkcyan;
+	height: 100%;
+	width: 0%;
+	border-radius: 25px;
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	z-index: -1;
+}
+
+.error-links button:hover span {
+	width: 100%;
+}
+
+.error-links button:hover {
+	border: none;
+}
