@@ -1,4 +1,4 @@
-# Multitaskr
+# Multitaskr(School Programming Assignment)
 
 A small Java web app for managing a personal to-do list and weekly planner
 behind a login, with an admin panel for moderating contact-form comments.
