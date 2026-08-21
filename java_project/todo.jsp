@@ -17,10 +17,15 @@ if (!Auth.isLoggedIn(session)) {
 <head>
 <meta charset="UTF-8">
 <link href="css/todostyle.css" rel="stylesheet" type="text/css">
+<!-- FontAwesome kit scripts are generated per-account and are not
+     versioned static files, so they cannot carry a static SRI hash (the
+     content is expected to change server-side). If this needs to be
+     airtight, self-host the icon set instead of using the kit script. -->
 <script src="https://kit.fontawesome.com/018afc7666.js"
 	crossorigin="anonymous"></script>
 <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"
-	type="text/javascript"></script>
+	integrity="sha384-5AkRS45j4ukf+JbWAfHL8P4onPA9p0KwwP7pUdjSQA3ss9edbJUJc/XcYAiheSSz"
+	crossorigin="anonymous" type="text/javascript"></script>
 <script src="js/design.js" type="text/javascript"></script>
 <script src="js/todolist.js" type="text/javascript"></script>
 <title>Multitaskr</title>

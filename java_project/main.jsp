@@ -18,7 +18,9 @@ boolean showForms = (errorMessage != null) && !loggedIn;
 <head>
 <meta charset="UTF-8">
 <link href="css/mainstyle.css" rel="stylesheet" type="text/css">
-<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"
+	integrity="sha384-5AkRS45j4ukf+JbWAfHL8P4onPA9p0KwwP7pUdjSQA3ss9edbJUJc/XcYAiheSSz"
+	crossorigin="anonymous" type="text/javascript"></script>
 <script src="js/design.js" type="text/javascript"></script>
 <noscript>
 	<%-- Without jQuery the forms stay hidden and the site has no way in --%>

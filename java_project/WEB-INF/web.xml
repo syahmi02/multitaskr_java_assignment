@@ -10,21 +10,13 @@
 	     <servlet-mapping> entries to declare here. -->
 
 	<!--
-	  The administrator password, as a PBKDF2 hash produced by
-	  formHandling.Passwords. The plain text is not stored anywhere.
-
-	  To change it, generate a new hash and replace the value below, then
-	  restart Tomcat. No recompile is needed:
-
-	    java -cp WEB-INF/classes <a one line main that calls Passwords.hash>
-
-	  If this parameter is missing or empty, administrator login is refused
-	  outright rather than falling back to a built in default.
+	  The administrator password hash used to live here as a context-param,
+	  which meant it shipped inside the deployable web root and ended up
+	  committed to source control in a public repo. It is now read by
+	  ValidateAdmin via Config from the same properties file outside the web
+	  application that already holds the database credentials (see
+	  Database.java and db.properties.example, key admin.passwordHash).
 	-->
-	<context-param>
-		<param-name>adminPasswordHash</param-name>
-		<param-value>pbkdf2$120000$XdK+pCqTiUBtj/x+GvzXDA$VOf46u5574Ub1qBnqi4u8hwuIHKLD+iYGwN56oBhS6Y</param-value>
-	</context-param>
 
 	<welcome-file-list>
 		<welcome-file>main.jsp</welcome-file>
@@ -57,6 +49,9 @@
 		<cookie-config>
 			<!-- Keeps the session cookie out of reach of scripts -->
 			<http-only>true</http-only>
+			<!-- Assumes the app is served over HTTPS in production; a secure
+			     cookie is simply never sent over a plain HTTP connection -->
+			<secure>true</secure>
 		</cookie-config>
 	</session-config>
 

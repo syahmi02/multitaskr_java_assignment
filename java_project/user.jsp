@@ -7,7 +7,8 @@
 <meta charset="UTF-8">
 <link href="css/userstyle.css" rel="stylesheet" type="text/css">
 <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"
-	type="text/javascript"></script>
+	integrity="sha384-5AkRS45j4ukf+JbWAfHL8P4onPA9p0KwwP7pUdjSQA3ss9edbJUJc/XcYAiheSSz"
+	crossorigin="anonymous" type="text/javascript"></script>
 <script src="js/design.js" type="text/javascript"></script>
 <title>Multitaskr</title>
 </head>

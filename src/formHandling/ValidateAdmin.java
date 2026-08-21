@@ -16,12 +16,14 @@ public class ValidateAdmin extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * Name of the context-param in WEB-INF/web.xml holding the PBKDF2 hash of
-	 * the administrator password. Keeping it there rather than in the source
-	 * means it can be rotated by editing one file and restarting, with no
-	 * rebuild, and the plain text is never stored at all.
+	 * PBKDF2 hash of the administrator password, read via Config from the
+	 * properties file kept outside the web application (see Database.java
+	 * and db.properties.example). Previously this lived in a web.xml
+	 * context-param, which meant the hash sat in the deployable web root
+	 * and ended up committed to source control; Config keeps it out of both.
+	 * The plain text password is never stored at all.
 	 */
-	private static final String PASSWORD_HASH_PARAM = "adminPasswordHash";
+	private static final String PASSWORD_HASH = Config.require("admin.passwordHash");
 
 	/**
 	 * @see HttpServlet#HttpServlet()
@@ -47,19 +49,10 @@ public class ValidateAdmin extends HttpServlet {
 		}
 
 		String password = request.getParameter("password-admin");
-		String storedHash = getServletContext().getInitParameter(PASSWORD_HASH_PARAM);
-
-		if (storedHash == null || storedHash.trim().isEmpty()) {
-			// Refuse rather than fall back to a default, so a missing parameter
-			// cannot silently leave the admin area open
-			request.setAttribute("errorMessage", "Administrator login is not configured.");
-			request.getRequestDispatcher("login-admin.jsp").forward(request, response);
-			return;
-		}
 
 		// Passwords.matches is null safe, so a request with no password-admin
 		// field is rejected rather than throwing a 500 as it once did
-		if (Passwords.matches(password, storedHash)) {
+		if (Passwords.matches(password, PASSWORD_HASH)) {
 			// Abandon the pre-login session so its id cannot be fixed in advance
 			HttpSession old = request.getSession(false);
 			if (old != null) {
